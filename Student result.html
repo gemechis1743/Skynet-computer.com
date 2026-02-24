@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Portal | GSE</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <main class="container">
+        <section id="search-section" class="portal-card">
+            <h1>Student Login</h1>
+            <p>Enter your Student ID to access your Term 1 Results.</p>
+            <div class="search-container">
+                <input type="text" id="studentID" placeholder="e.g., STU101">
+                <button onclick="findResult()" class="cta-button">View My Grades</button>
+            </div>
+            <p id="error-msg" class="error"></p>
+        </section>
+
+        <section id="report-section" style="display: none;">
+            <div id="printable-area" class="report-card">
+                <div class="report-header">
+                    <h2>GSE</h2>
+                    <p>Official Academic Statement | 2026</p>
+                </div>
+
+                <div class="student-info">
+                    <p><strong>Name:</strong> <span id="res-name"></span></p>
+                    <p><strong>ID:</strong> <span id="res-id"></span></p>
+                </div>
+
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Mark (%)</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Information Technology</td><td id="res-it"></td><td>Achieved</td></tr>
+                        <tr><td>Mathematics</td><td id="res-math"></td><td>Achieved</td></tr>
+                        <tr><td>Physical Sciences</td><td id="res-science"></td><td>Achieved</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <small>TOTAL MARKS</small>
+                        <p><span id="res-total"></span> / 300</p>
+                    </div>
+                    <div class="stat-box">
+                        <small>AVERAGE</small>
+                        <p><span id="res-avg"></span>%</p>
+                    </div>
+                    <div class="stat-box rank-highlight">
+                        <small>CLASS RANK</small>
+                        <p id="res-rank"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button onclick="window.location.reload()" class="btn-back">Back</button>
+                <button onclick="downloadPDF()" class="btn-download">Download PDF</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="logic.js"></script>
+</body>
+</html>
